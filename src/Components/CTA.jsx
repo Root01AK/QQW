@@ -1,0 +1,41 @@
+import React, { useState } from "react";
+import { assets } from "../assets/assets";
+import { PiPhoneList } from "react-icons/pi";
+import { GoMail } from "react-icons/go";
+import EnquiryForm from "./EnquiryForm";
+
+const CTA = () => {
+
+  const [enquiryForm, setEnquiryForm] = useState(false);
+
+  return (
+    <div className="ctaContainer">
+      <img className="ctaBG" src={assets.ctabg} alt="" />
+      <img className="ctaBgOverlay" src={assets.cta_overlay} alt="" />
+
+      <div className="ctaContent">
+        <div className="leftSide">
+          <p>Trusted Advisory. Global Wealth Expertise.</p>
+          <button onClick={() => setEnquiryForm(true)}>Start Your Wealth Journey</button>
+        </div>
+        <div className="rightSide">
+          <div className="ctaContactContainer">
+            <a href="tel:+230 – 465 5526">
+              <PiPhoneList />
+              <p>+230 – 465 5526</p>
+            </a>
+            <a href="#">
+              <GoMail />
+              <p>info@quantumquestadvisory.com</p>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {enquiryForm &&  <EnquiryForm onClose={() => setEnquiryForm(false)} />}
+
+    </div>
+  );
+};
+
+export default CTA;
